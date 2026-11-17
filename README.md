@@ -1,12 +1,21 @@
 # Easy Events: Spring Boot + Angular + JavaFX
 
-This is the Easy Events calendar from the original JavaFX/Scene Builder project, now built as three parts that use one backend:
+## Background
+
+Originally built as a team class project at UTSA (original repo: [KevWin717/Calendar](https://github.com/KevWin717/Calendar)),
+where I was the primary developer. Rebuilt independently with Spring Boot, Angular and PostgreSQL.
+The original JavaFX version is kept in [`legacy-javafx/`](legacy-javafx/).
+
+## Project layout
+
+The app is built as three parts that use one backend:
 
 ```
-easy-events/
+easy-events-calendar/
 ├── backend/    Spring Boot 3.5 REST API (Java 21, JPA, Spring Security + JWT)
 ├── frontend/   Angular 21 website, installable as an app (PWA)
 ├── desktop/    The original JavaFX screens (same FXML), now calling the API
+├── legacy-javafx/  Original student version (JavaFX + .txt file storage)
 ├── Dockerfile          builds the Angular site and the API into one image
 ├── docker-compose.yml  Postgres + app + Caddy (HTTPS on your domain)
 └── Caddyfile
