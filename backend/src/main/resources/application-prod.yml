@@ -1,0 +1,10 @@
+# Production: PostgreSQL. All values come from environment variables.
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/easyevents}
+    username: ${DATABASE_USERNAME:easyevents}
+    password: ${DATABASE_PASSWORD:easyevents}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}   # required; no default in prod

@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: easy-events
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Creates/updates tables from the entities. For a long-lived production DB,
+      # consider switching to Flyway migrations and "validate".
+      ddl-auto: update
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework   # correct https URLs behind a reverse proxy / PaaS
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    ttl: 7d
