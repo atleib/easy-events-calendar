@@ -44,6 +44,17 @@
                 <configuration>
                     <mainClass>application.Main</mainClass>
                 </configuration>
+                <executions>
+                    <!-- mvn javafx:run@debug : waits on port 5005 for a debugger to attach -->
+                    <execution>
+                        <id>debug</id>
+                        <configuration>
+                            <options>
+                                <option>-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:5005</option>
+                            </options>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <!-- mvn package -> target/easy-events-desktop-1.0.0-all.jar (runnable with java -jar, input for jpackage) -->
             <plugin>
