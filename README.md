@@ -159,3 +159,11 @@ jpackage --name "Easy Events" --input target --main-jar easy-events-desktop-1.0.
 - The desktop app makes its HTTP calls on the UI thread, which is fine for small payloads. If you add slow operations, move them into a `javafx.concurrent.Task`.
 - There's no forgot-password flow yet. It was a stub in the original as well. Adding it would mean an email service plus a reset-token endpoint.
 - Don't commit `.env`. The JWT secret signs every login token.
+
+---
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE), **except for the `legacy-javafx/` folder**.
+
+`legacy-javafx/` contains the original UTSA class project, written together with other students. It is included for reference only and is not covered by the MIT License.
