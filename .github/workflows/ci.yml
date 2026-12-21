@@ -2,7 +2,7 @@
 # The job names below (backend, frontend, desktop) are the status checks to
 # require in the protect-main ruleset.
 # On a push to main (a merged pull request), the deploy job then updates the
-# live server through AWS Systems Manager.
+# live server through AWS Systems Manager (no SSH needed).
 name: CI
 
 on:
@@ -88,7 +88,6 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     permissions:
-      id-token: write   # lets GitHub prove its identity to AWS (OIDC)
       contents: read
     concurrency:
       group: deploy-production
@@ -97,10 +96,15 @@ jobs:
       INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
       SITE_URL: ${{ vars.SITE_URL }}
     steps:
-      - name: Log in to AWS (temporary credentials via OIDC)
+      # Uses the github-deploy IAM user's access key, stored as production
+      # environment secrets. The user can only send the deploy command to this
+      # one server. (AWS free-plan accounts can't use GitHub OIDC; switch back to
+      # role-to-assume if the account gains IAM identity providers.)
+      - name: Log in to AWS
         uses: aws-actions/configure-aws-credentials@v5
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Deploy on the EC2 instance (Systems Manager Run Command)
