@@ -1,0 +1,12 @@
+[Unit]
+Description=Easy Events auto-deploy (deploy new commits on main once CI passes)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__REPO_DIR__
+ExecStart=/usr/bin/bash __REPO_DIR__/scripts/auto-deploy.sh
+# A deploy builds Docker images; allow up to 30 minutes.
+TimeoutStartSec=30min
