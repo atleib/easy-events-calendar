@@ -1,5 +1,11 @@
 # Caddy gets and renews a free HTTPS certificate for $DOMAIN automatically.
 {$DOMAIN} {
 	encode gzip
-	reverse_proxy app:8080
+
+	# While the app restarts during a deploy, hold requests and keep retrying
+	# for up to 30 seconds instead of showing visitors an error page.
+	reverse_proxy app:8080 {
+		lb_try_duration 30s
+		lb_try_interval 500ms
+	}
 }
