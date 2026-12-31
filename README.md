@@ -72,7 +72,7 @@ easy-events-calendar/
 ├── .github/workflows/   CI: backend tests, frontend build, desktop build
 ├── Dockerfile           Builds the Angular site and the API into one image
 ├── docker-compose.yml   PostgreSQL + app + Caddy
-└── Caddyfile            Reverse proxy and HTTPS
+└── caddy/Caddyfile      Reverse proxy and HTTPS
 ```
 
 ## API
