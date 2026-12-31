@@ -41,7 +41,9 @@ services:
     environment:
       DOMAIN: ${DOMAIN:-localhost}
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Mount the folder, not the single file: git replaces files on update, and a
+      # single-file mount would keep showing Caddy the old version.
+      - ./caddy:/etc/caddy:ro
       - caddy-data:/data
       - caddy-config:/config
 
